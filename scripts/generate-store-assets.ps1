@@ -19,7 +19,7 @@ $bitmap = [System.Drawing.Bitmap]::new(440, 280)
 $graphics = [System.Drawing.Graphics]::FromImage($bitmap)
 $graphics.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::AntiAlias
 $graphics.InterpolationMode = [System.Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
-$graphics.TextRenderingHint = [System.Drawing.Text.TextRenderingHint]::ClearTypeGridFit
+  $graphics.TextRenderingHint = [System.Drawing.Text.TextRenderingHint]::AntiAliasGridFit
 
 try {
   $background = [System.Drawing.SolidBrush]::new([System.Drawing.ColorTranslator]::FromHtml("#0D1512"))
@@ -56,7 +56,8 @@ try {
   try {
     $graphics.DrawString("SideRate", $brandFont, $brandBrush, 151, 62)
     $graphics.DrawString("Prices in your currency", $headlineFont, $headlineBrush, 58, 158)
-    $graphics.DrawString("See an approximate conversion beside the original price.", $bodyFont, $bodyBrush, 58, 199)
+    $graphics.DrawString("See an approximate conversion beside", $bodyFont, $bodyBrush, 58, 199)
+    $graphics.DrawString("the original price.", $bodyFont, $bodyBrush, 58, 218)
   } finally {
     $brandFont.Dispose()
     $headlineFont.Dispose()

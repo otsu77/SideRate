@@ -20,6 +20,8 @@ colors:
   info-surface: "#e8f1e9"
   info-ink: "#113b2a"
   success: "#218a55"
+  success-dark: "#68d998"
+  theme-track-on: "#17855c"
   action-hover: "#e2eee5"
   action-active: "#d4e5d8"
   badge-ink: "#176246"
@@ -134,7 +136,7 @@ The palette uses forest green for trust and focus, fresh mint for selected value
 
 ## Layout
 
-The popup uses a 560px desktop width so the header and paired controls remain on one row. It follows a compact vertical rhythm: 22px outer padding, 12px between paired controls, and 14 to 22px between content groups. The rate timestamp deliberately stays on two lines for date and time clarity.
+The popup uses a 560px desktop width so the header and paired controls remain on one row. It follows a compact vertical rhythm: 22px outer padding, 12px between paired controls, and 14 to 22px between content groups. The rate timestamp sits left in the footer, with the filled Refresh rates button on the right. A pill switch with sun and moon symbols sits immediately beside the SideRate name and remembers the chosen light or dark palette.
 
 ## Elevation & Depth
 

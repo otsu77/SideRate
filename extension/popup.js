@@ -1,4 +1,5 @@
 const enabled = document.getElementById("enabled");
+const themeToggle = document.getElementById("theme-toggle");
 const target = document.getElementById("target");
 const dollarCurrency = document.getElementById("dollar-currency");
 const example = document.getElementById("example");
@@ -16,6 +17,21 @@ let savedSettings = { enabled: true, target: "THB", dollarCurrency: "USD" };
 let optionsReady = false;
 let activeOrigin = null;
 let siteSettings = {};
+
+function renderThemeToggle() {
+  const dark = document.documentElement.dataset.theme === "dark";
+  themeToggle.setAttribute("aria-pressed", String(dark));
+  themeToggle.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+  themeToggle.title = themeToggle.getAttribute("aria-label");
+}
+
+renderThemeToggle();
+themeToggle.addEventListener("click", () => {
+  const theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = theme;
+  localStorage.setItem("siderate-theme", theme);
+  renderThemeToggle();
+});
 
 const DOLLAR_CURRENCIES = new Set([
   "ARS", "AUD", "BBD", "BMD", "BND", "BSD", "BZD", "CAD", "CLP", "COP", "CUP", "CVE",
@@ -121,7 +137,7 @@ function render() {
   statusDot.classList.add(rateData.stale ? "error" : "ready");
   const timestamp = SideRateStatus.formatRateTimestamp(rateData.fetchedAt);
   status.textContent = timestamp
-    ? `${timestamp.date}\n${timestamp.time}`
+    ? `${timestamp.date} ${timestamp.time}`
     : rateData.rateDate || "Rate timestamp unavailable";
   status.title = rateData.stale ? "Cached rates. Refresh unavailable." : "Rates refresh hourly.";
   const source = rateData.rates[dollarCurrency.value];
