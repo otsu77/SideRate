@@ -5,8 +5,13 @@
   "description": "See converted prices next to the originals as you browse.",
   "permissions": ["storage", "activeTab"],
   "host_permissions": ["https://api.frankfurter.dev/*"],
+  "icons": { "128": "icons/siderate-logo.png" },
   "background": { "service_worker": "background.js" },
-  "action": { "default_popup": "popup.html", "default_title": "SideRate" },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "SideRate",
+    "default_icon": { "128": "icons/siderate-logo.png" }
+  },
   "content_scripts": [{
     "matches": ["http://*/*", "https://*/*"],
     "js": ["price.js", "content.js"],
