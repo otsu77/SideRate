@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SideRate demo</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #0d1512; color: #f4f7f4; font-family: Inter, ui-sans-serif, system-ui, sans-serif; }
+    main { max-width: 1050px; margin: auto; padding: 70px 24px; }
+    .eyebrow { color: #71d79c; font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    h1 { max-width: 660px; margin: 15px 0; font-size: clamp(40px, 6vw, 64px); letter-spacing: -.06em; line-height: 1.05; }
+    .lede { max-width: 570px; color: #aabcb0; font-size: 17px; line-height: 1.55; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 48px; }
+    article { min-height: 300px; padding: 27px; border: 1px solid #35493d; border-radius: 18px; background: #17241c; }
+    article.featured { border-color: #65c98f; background: #1d3526; }
+    .label { color: #a9c2b0; font-size: 13px; font-weight: 700; }
+    .price { margin: 28px 0 4px; font-size: 38px; font-weight: 800; letter-spacing: -.05em; }
+    .period { color: #9aae9f; font-size: 13px; }
+    h2 { margin-top: 35px; font-size: 17px; }
+    ul { padding-left: 17px; color: #aec4b3; line-height: 2; font-size: 13px; }
+    .dynamic { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 25px; padding: 20px; border: 1px dashed #50715b; border-radius: 12px; }
+    button { padding: 10px 15px; border: 0; border-radius: 9px; background: #b9efce; color: #123c2a; font: 700 13px system-ui; cursor: pointer; }
+    #dynamic-price { font-weight: 700; }
+    @media (max-width: 700px) { .cards { grid-template-columns: 1fr; } .dynamic { flex-direction: column; align-items: start; } }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="eyebrow">SideRate · extension demo</div>
+    <h1>Every price makes sense at a glance.</h1>
+    <p class="lede">Load the SideRate extension, choose your currency, and watch converted estimates appear beside these original prices.</p>
+    <div class="cards">
+      <article>
+        <div class="label">Starter</div>
+        <div class="price">$20</div>
+        <div class="period">per month</div>
+        <h2>For individuals</h2>
+        <ul><li>One workspace</li><li>Basic analytics</li><li>Email support</li></ul>
+      </article>
+      <article class="featured">
+        <div class="label">Business</div>
+        <div class="price">€45</div>
+        <div class="period">per month</div>
+        <h2>For growing teams</h2>
+        <ul><li>Unlimited workspaces</li><li>Team permissions</li><li>Priority support</li></ul>
+      </article>
+      <article>
+        <div class="label">Scale</div>
+        <div class="price">£99</div>
+        <div class="period">per month</div>
+        <h2>For larger companies</h2>
+        <ul><li>Everything in Business</li><li>Advanced controls</li><li>Dedicated support</li></ul>
+      </article>
+    </div>
+    <div class="dynamic"><div><strong>Dynamic content test</strong><div class="period">This price is inserted after the page loads.</div></div><button id="add-price">Show another price</button><span id="dynamic-price"></span></div>
+  </main>
+  <script>document.getElementById('add-price').addEventListener('click', () => { document.getElementById('dynamic-price').textContent = 'CAD 49.99'; });</script>
+</body>
+</html>

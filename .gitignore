@@ -1,0 +1,17 @@
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# JavaScript tooling
+node_modules/
+coverage/
+npm-debug.log*
+
+# Local extension packaging and secrets
+*.crx
+*.pem
+.env
+.env.*
+

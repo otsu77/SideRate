@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SideRate</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main>
+    <header>
+      <div class="brand-mark">↗</div>
+      <div><div class="brand">SideRate</div><div class="subbrand">Prices, in perspective.</div></div>
+      <label class="switch" aria-label="Enable conversions">
+        <input id="enabled" type="checkbox" checked>
+        <span class="track"></span>
+      </label>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">YOUR CURRENCY</div>
+      <select id="target" aria-label="Your currency">
+        <option value="THB">THB — Thai baht</option>
+        <option value="USD">USD — US dollar</option>
+        <option value="EUR">EUR — Euro</option>
+        <option value="GBP">GBP — British pound</option>
+        <option value="JPY">JPY — Japanese yen</option>
+        <option value="CNY">CNY — Chinese yuan</option>
+        <option value="CAD">CAD — Canadian dollar</option>
+        <option value="AUD">AUD — Australian dollar</option>
+        <option value="SGD">SGD — Singapore dollar</option>
+        <option value="HKD">HKD — Hong Kong dollar</option>
+        <option value="INR">INR — Indian rupee</option>
+        <option value="KRW">KRW — Korean won</option>
+        <option value="VND">VND — Vietnamese dong</option>
+        <option value="PHP">PHP — Philippine peso</option>
+        <option value="MYR">MYR — Malaysian ringgit</option>
+        <option value="IDR">IDR — Indonesian rupiah</option>
+        <option value="CHF">CHF — Swiss franc</option>
+        <option value="BRL">BRL — Brazilian real</option>
+        <option value="MXN">MXN — Mexican peso</option>
+        <option value="AED">AED — UAE dirham</option>
+      </select>
+      <div class="preview"><span>For example</span><strong>$20 <em id="example">≈ …</em></strong></div>
+    </section>
+
+    <section class="info">
+      <div class="info-icon">✓</div>
+      <div><strong>Conversion happens on the page</strong><p>Original prices stay visible. SideRate adds a small estimate beside them.</p></div>
+    </section>
+
+    <footer>
+      <div><span class="status-dot" id="status-dot"></span><span id="status">Checking rates…</span></div>
+      <button id="refresh" type="button">Refresh rates ↻</button>
+    </footer>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>

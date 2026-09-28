@@ -1,0 +1,22 @@
+.siderate-badge {
+  display: inline-block !important;
+  margin-inline-start: 0.35em !important;
+  padding: 0.1em 0.4em !important;
+  border: 1px solid rgba(47, 121, 95, 0.25) !important;
+  border-radius: 999px !important;
+  background: #e8f8ef !important;
+  color: #176246 !important;
+  font: 600 0.7em/1.4 system-ui, sans-serif !important;
+  letter-spacing: 0 !important;
+  white-space: nowrap !important;
+  vertical-align: middle !important;
+  cursor: help !important;
+  user-select: none !important;
+}
+@media (prefers-color-scheme: dark) {
+  .siderate-badge {
+    background: #15382c !important;
+    color: #a7f0c8 !important;
+    border-color: rgba(167, 240, 200, 0.3) !important;
+  }
+}
