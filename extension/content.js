@@ -24,12 +24,14 @@
     const parent = node.parentElement;
     if (!parent || !node.nodeValue?.trim()) return false;
     if (parent.closest(".siderate-badge, [contenteditable], [role='textbox']")) return false;
+    const parentLayout = parent.parentElement && getComputedStyle(parent.parentElement).display;
+    if (["flex", "inline-flex", "grid", "inline-grid", "table", "inline-table"].includes(parentLayout)) return false;
     for (let element = parent; element && element !== document.documentElement; element = element.parentElement) {
       if (SKIP.has(element.tagName)) return false;
       if (element.hidden || element.getAttribute("aria-hidden") === "true") return false;
       const style = getComputedStyle(element);
       if (style.display === "none" || style.visibility === "hidden" || style.visibility === "collapse" || style.opacity === "0") return false;
-      if (["flex", "inline-flex", "grid", "inline-grid", "table", "inline-table"].includes(style.display)) return false;
+      if (element === parent && ["flex", "inline-flex", "grid", "inline-grid", "table", "inline-table"].includes(style.display)) return false;
     }
     const range = document.createRange();
     range.selectNodeContents(node);

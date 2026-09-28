@@ -29,16 +29,20 @@ Primary language: English
 | Asset | Dimensions | Status | Filename |
 |---|---:|---|---|
 | Store icon | 128 x 128 PNG | Ready | extension/icons/icon-128.png |
-| Screenshot 1 | 1280 x 800 or 640 x 400 | Not created | |
+| Screenshot 1 | 1280 x 800 PNG | Ready | store-assets/siderate-prices-1280x800.png |
 | Screenshot 2 | 1280 x 800 or 640 x 400 | Not created | |
 | Screenshot 3 | 1280 x 800 or 640 x 400 | Not created | |
-| Small promo tile | 440 x 280 | Not created | |
+| Small promo tile | 440 x 280 PNG | Ready | store-assets/siderate-promo-440x280.png |
 
 Screenshot notes:
 
-- Show a shopping page with original prices and nearby SideRate conversion badges.
+- Screenshot 1 shows the real SideRate demo with three visible conversion badges.
 - Show the toolbar popup with currency, dollar-symbol, and current-site controls.
 - Show a site-specific dollar-symbol preference in use.
+
+## Release Package
+
+Run `powershell -ExecutionPolicy Bypass -File scripts/package-extension.ps1` to create `release/SideRate-0.1.0.zip`. The ZIP contains only files from `extension/` and is excluded from Git.
 
 ## Permissions Justification
 
@@ -85,7 +89,7 @@ Homepage URL: https://otsu77.github.io/SideRate-legal/
 
 | Version | Date | Changes | Status |
 |---|---|---|---|
-| 0.1.0 | 2026-09-28 | Initial store-submission draft with local price conversion, one-hour rate caching, currency preferences, and site controls. | Draft |
+| 0.1.0 | 2026-09-28 | Initial store-submission draft with local price conversion, one-hour rate caching, currency preferences, site controls, grid-card price support, and release assets. | Draft |
 
 ## Review Notes
 

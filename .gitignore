@@ -12,6 +12,7 @@ npm-debug.log*
 # Local extension packaging and secrets
 *.crx
 *.pem
+release/
 .env
 .env.*
 
