@@ -63,7 +63,7 @@ Data use certification:
 
 ## Privacy Policy
 
-Privacy policy URL: Publish docs/privacy.md at a stable public URL before submission.
+Privacy policy URL: https://otsu77.github.io/SideRate-legal/privacy/
 
 ## Distribution
 
@@ -79,7 +79,7 @@ Contact email: siderate.app@gmail.com
 
 Support email: siderate.app@gmail.com
 
-Homepage URL: https://github.com/otsu77/SideRate
+Homepage URL: https://otsu77.github.io/SideRate-legal/
 
 ## Version History
 
@@ -93,4 +93,4 @@ Known limitations:
 
 - Prices rendered in images, canvas, or PDFs may not be detected.
 - Conversion is an estimate and excludes card-network spreads, taxes, fees, and checkout-time changes.
-- The privacy policy needs stable public hosting before Chrome Web Store submission.
+- The privacy policy is publicly available at https://otsu77.github.io/SideRate-legal/privacy/.

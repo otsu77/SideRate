@@ -43,7 +43,7 @@ For manual browser checks, use the representative [price fixtures](demo/fixtures
 
 ## Privacy and permissions
 
-SideRate requires access to ordinary HTTP(S) pages in order to read visible price text and insert a local conversion badge. It does not send page text, URLs, shopping data, or personal data to SideRate or the rate provider. The only external request is for public exchange-rate data. Read the current [privacy statement](docs/privacy.md).
+SideRate requires access to ordinary HTTP(S) pages in order to read visible price text and insert a local conversion badge. It does not send page text, URLs, shopping data, or personal data to SideRate or the rate provider. The only external request is for public exchange-rate data. Read the current [privacy statement](https://otsu77.github.io/SideRate-legal/privacy/).
 
 For privacy or support questions, email [siderate.app@gmail.com](mailto:siderate.app@gmail.com).
 
