@@ -19,6 +19,10 @@ test("does not interpret embedded text or bare numbers as prices", () => {
   assert.deepEqual(findPrices("SAVEUSD20, version 2.5, order #50"), []);
 });
 
+test("does not interpret title-case product words as ISO currency codes", () => {
+  assert.deepEqual(findPrices("Dell 24 All-in-One"), []);
+});
+
 test("converts between two non-EUR currencies through the shared base", () => {
   const rates = { EUR: 1, USD: 1.2, THB: 36 };
   assert.equal(convertAmount(20, "USD", "THB", rates), 600);

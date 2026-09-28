@@ -119,7 +119,11 @@ function render() {
   }
   populateCurrencyOptions();
   statusDot.classList.add(rateData.stale ? "error" : "ready");
-  status.textContent = `${rateData.stale ? "Cached rates" : "Rates"} · ${rateData.rateDate || "latest"}`;
+  const timestamp = SideRateStatus.formatRateTimestamp(rateData.fetchedAt);
+  status.textContent = timestamp
+    ? `${timestamp.date}\n${timestamp.time}`
+    : rateData.rateDate || "Rate timestamp unavailable";
+  status.title = rateData.stale ? "Cached rates. Refresh unavailable." : "Rates refresh hourly.";
   const source = rateData.rates[dollarCurrency.value];
   const selected = rateData.rates[target.value];
   example.textContent = source && selected

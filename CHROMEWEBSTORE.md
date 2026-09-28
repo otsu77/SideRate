@@ -37,12 +37,16 @@ Primary language: English
 Screenshot notes:
 
 - Screenshot 1 shows the real SideRate demo with three visible conversion badges.
-- Show the toolbar popup with currency, dollar-symbol, and current-site controls.
+- Refresh Screenshot 2 after the next popup capture to show the wider toolbar popup with currency, dollar-symbol, and current-site controls.
 - Show a site-specific dollar-symbol preference in use.
 
 ## Release Package
 
 Run `powershell -ExecutionPolicy Bypass -File scripts/package-extension.ps1` to create `release/SideRate-0.1.0.zip`. The ZIP contains only files from `extension/` and is excluded from Git.
+
+## Version History
+
+- 0.1.0, 2026-09-28: Show Best Buy conversions beside the primary customer price only and widen the toolbar popup for paired controls.
 
 ## Permissions Justification
 
@@ -89,7 +93,7 @@ Homepage URL: https://otsu77.github.io/SideRate-legal/
 
 | Version | Date | Changes | Status |
 |---|---|---|---|
-| 0.1.0 | 2026-09-28 | Initial store-submission draft with local price conversion, one-hour rate caching, currency preferences, site controls, grid-card price support, and release assets. | Draft |
+| 0.1.0 | 2026-09-28 | Initial store-submission draft with local price conversion, one-hour rate caching, currency preferences, site controls, grid-card price support, release assets, a refined toolbar popup, and product-title false-positive protection. | Draft |
 
 ## Review Notes
 

@@ -22,3 +22,6 @@ release/
 # Local coding-agent skills
 .agents/
 skills-lock.json
+
+# Notes
+notes.txt

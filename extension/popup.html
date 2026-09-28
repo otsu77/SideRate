@@ -8,62 +8,74 @@
 </head>
 <body>
   <main>
-    <header>
-      <div class="brand-mark" aria-hidden="true">SR</div>
-      <div>
-        <div class="brand">SideRate</div>
-        <div class="subbrand">Prices, in perspective.</div>
+    <header class="app-header">
+      <div class="brand-lockup">
+        <img class="brand-icon" src="icons/icon-48.png" alt="">
+        <div>
+          <div class="brand">SideRate</div>
+        </div>
       </div>
       <label class="switch">
+        <span class="switch-copy">Conversions</span>
         <input id="enabled" type="checkbox" checked aria-label="Enable conversions">
         <span class="track" aria-hidden="true"></span>
       </label>
     </header>
 
     <section class="onboarding" id="onboarding" hidden aria-labelledby="onboarding-title">
-      <div>
-        <strong id="onboarding-title">Your first estimate is ready.</strong>
-        <p>Choose your currency below, then browse normally. Estimates refresh hourly and exclude taxes and card fees.</p>
-      </div>
+      <p><strong id="onboarding-title">First time here?</strong> Pick your currency, then keep browsing. Rates refresh hourly.</p>
       <button id="dismiss-onboarding" type="button">Got it</button>
     </section>
 
-    <section class="hero" aria-labelledby="currency-label">
-      <label class="field-label" id="currency-label" for="target">Your currency</label>
-      <select id="target">
-        <option value="THB">Loading currencies</option>
-      </select>
-      <label class="field-label dollar-label" for="dollar-currency">Dollar symbol means</label>
-      <select id="dollar-currency">
-        <option value="USD">Loading dollar currencies</option>
-      </select>
-      <div class="preview">
-        <span>For example</span>
+    <section class="preferences" aria-labelledby="preferences-title">
+      <div class="section-heading">
+        <h1 id="preferences-title">Conversion preferences</h1>
+        <p>Keep the original price visible and add an estimate beside it.</p>
+      </div>
+      <fieldset>
+        <legend class="visually-hidden">Conversion preferences</legend>
+        <div class="field-grid">
+          <div class="field">
+            <label for="target">Your currency</label>
+            <select id="target">
+              <option value="THB">Loading currencies</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="dollar-currency">Dollar symbol means</label>
+            <select id="dollar-currency">
+              <option value="USD">Loading dollar currencies</option>
+            </select>
+          </div>
+        </div>
+      </fieldset>
+      <div class="preview" aria-label="Example conversion">
+        <span>Example</span>
         <strong>$20 <em id="example">Approx. loading</em></strong>
       </div>
     </section>
 
     <section class="site-settings" id="site-settings" hidden aria-labelledby="site-settings-title">
-      <div class="site-heading">
-        <span class="field-label" id="site-settings-title">This site</span>
-        <span class="site-domain" id="site-domain"></span>
-      </div>
-      <label class="site-toggle">
-        <input id="site-enabled" type="checkbox" checked>
-        <span>Convert prices on this site</span>
-      </label>
-      <label class="field-label dollar-label" for="site-dollar-currency">Dollar symbol on this site</label>
-      <select id="site-dollar-currency">
-        <option value="">Use global preference</option>
-      </select>
+      <details>
+        <summary>
+          <span id="site-settings-title">Settings for this site</span>
+          <span class="site-domain" id="site-domain"></span>
+        </summary>
+        <div class="site-settings-body">
+          <label class="site-toggle">
+            <input id="site-enabled" type="checkbox" checked>
+            <span>Convert prices on this site</span>
+          </label>
+          <label for="site-dollar-currency">Dollar symbol on this site</label>
+          <select id="site-dollar-currency">
+            <option value="">Use global preference</option>
+          </select>
+        </div>
+      </details>
     </section>
 
     <section class="info">
-      <div class="info-icon" aria-hidden="true">i</div>
-      <div>
-        <strong>Conversion happens on the page</strong>
-        <p>Original prices stay visible. SideRate adds a small estimate beside them.</p>
-      </div>
+      <p><strong>Estimates, not checkout prices.</strong> Taxes, fees, and merchant rates can differ.</p>
     </section>
 
     <footer>
@@ -74,6 +86,7 @@
       <button id="refresh" type="button">Refresh rates</button>
     </footer>
   </main>
+  <script src="rate-status.js"></script>
   <script src="popup.js"></script>
 </body>
 </html>

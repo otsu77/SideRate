@@ -10,6 +10,20 @@
   const pendingRoots = new Set();
   const pendingTextNodes = new Set();
   const SCAN_BATCH_SIZE = 40;
+  const bestBuy = globalThis.location?.hostname?.endsWith("bestbuy.com") || false;
+
+  function isPrimaryBestBuyPrice(element) {
+    return Boolean(element?.closest(".priceView-hero-price, .priceView-customer-price"));
+  }
+
+  function acceptsPriceElement(isBestBuy, element) {
+    return !isBestBuy || isPrimaryBestBuyPrice(element);
+  }
+
+  if (typeof module === "object") {
+    module.exports = { acceptsPriceElement, isPrimaryBestBuyPrice };
+    return;
+  }
 
   function afterNextFrame() {
     return new Promise(resolve => requestAnimationFrame(resolve));
@@ -24,14 +38,16 @@
     const parent = node.parentElement;
     if (!parent || !node.nodeValue?.trim()) return false;
     if (parent.closest(".siderate-badge, [contenteditable], [role='textbox']")) return false;
+    const primaryBestBuyPrice = isPrimaryBestBuyPrice(parent);
+    if (!acceptsPriceElement(bestBuy, parent)) return false;
     const parentLayout = parent.parentElement && getComputedStyle(parent.parentElement).display;
-    if (["flex", "inline-flex", "grid", "inline-grid", "table", "inline-table"].includes(parentLayout)) return false;
+    if (!primaryBestBuyPrice && ["flex", "inline-flex", "grid", "inline-grid", "table", "inline-table"].includes(parentLayout)) return false;
     for (let element = parent; element && element !== document.documentElement; element = element.parentElement) {
       if (SKIP.has(element.tagName)) return false;
       if (element.hidden || element.getAttribute("aria-hidden") === "true") return false;
       const style = getComputedStyle(element);
       if (style.display === "none" || style.visibility === "hidden" || style.visibility === "collapse" || style.opacity === "0") return false;
-      if (element === parent && ["flex", "inline-flex", "grid", "inline-grid", "table", "inline-table"].includes(style.display)) return false;
+      if (!primaryBestBuyPrice && element === parent && ["flex", "inline-flex", "grid", "inline-grid", "table", "inline-table"].includes(style.display)) return false;
     }
     const range = document.createRange();
     range.selectNodeContents(node);
@@ -68,7 +84,9 @@
   function processSplitPrice(root) {
     if (!root || root.nodeType !== Node.ELEMENT_NODE || processedContainers.has(root)) return false;
     if (root.closest(".siderate-badge") || root.childElementCount === 0 || root.textContent.length > 48) return false;
-    if (!firstEligibleText(root) || ["flex", "inline-flex", "grid", "inline-grid", "table", "inline-table"].includes(getComputedStyle(root.parentElement).display)) return false;
+    const primaryBestBuyPrice = isPrimaryBestBuyPrice(root);
+    if (!acceptsPriceElement(bestBuy, root)) return false;
+    if (!firstEligibleText(root) || (!primaryBestBuyPrice && ["flex", "inline-flex", "grid", "inline-grid", "table", "inline-table"].includes(getComputedStyle(root.parentElement).display))) return false;
     const text = root.textContent;
     const prices = SideRatePrice.findPrices(text, priceOptions());
     const trimmed = text.trim();

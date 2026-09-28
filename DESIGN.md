@@ -2,29 +2,26 @@
 name: SideRate
 description: A browser extension that keeps original prices visible beside local-currency estimates.
 colors:
-  forest: "#123c2a"
-  forest-deep: "#0d2c1f"
-  mint: "#b9efce"
-  mint-action: "#148455"
-  paper: "#f7faf7"
-  ink: "#10231b"
-  muted: "#5e7066"
-  divider: "#d4e1d7"
-  focus: "#59b981"
-  danger: "#b8423a"
-  control-border: "#5e9175"
-  switch-idle: "#aabbb0"
-  field-label: "#c0e8d0"
-  panel-supporting: "#c5e2d1"
-  info-surface: "#daf3e3"
-  info-ink: "#157b4c"
+  forest: "#174b35"
+  forest-deep: "#113b2a"
+  mint: "#dff3e6"
+  mint-action: "#16724b"
+  paper: "#f6f6f2"
+  ink: "#1b2922"
+  muted: "#647168"
+  divider: "#d9dfd9"
+  focus: "#267c57"
+  danger: "#b6413b"
+  control-border: "#b9c6bc"
+  control-border-hover: "#799582"
+  switch-idle: "#a9b5ad"
+  field-label: "#1b2922"
+  panel-supporting: "#647168"
+  info-surface: "#e8f1e9"
+  info-ink: "#113b2a"
   success: "#218a55"
-  action-hover: "#e4f4ea"
-  action-active: "#d3eedc"
-  dark-switch-idle: "#62776a"
-  dark-info-surface: "#1d4a33"
-  dark-action-hover: "#1c3c2a"
-  dark-action-active: "#264e36"
+  action-hover: "#e2eee5"
+  action-active: "#d4e5d8"
   badge-ink: "#176246"
   badge-ink-dark: "#a7f0c8"
   badge-border: "rgba(47, 121, 95, 0.25)"
@@ -86,12 +83,12 @@ components:
 
 **Creative North Star: "The Quiet Currency Companion"**
 
-SideRate is a compact operating surface, not a financial dashboard. It should feel calm, immediate, and trustworthy while users make a single decision: whether estimates should appear and in which currency. The dark forest panel concentrates brand confidence around that action, while the surrounding paper surface keeps supporting detail light.
+SideRate is a compact operating surface, not a financial dashboard. It should feel calm, immediate, and trustworthy while users make a single decision: whether estimates should appear and in which currency. A warm paper surface, real product icon, and restrained green details keep the interface useful without looking like a generic finance card.
 
 **Key Characteristics:**
 
 - Calm, practical, and privacy-aware
-- A single strong forest region for the user choice
+- A single plain-language preference group for the user choice
 - High-contrast copy and unobtrusive supporting status
 - Compact controls with generous hit areas
 
@@ -114,7 +111,7 @@ The palette uses forest green for trust and focus, fresh mint for selected value
 
 ### Named Rules
 
-**The One Strong Region Rule.** Forest owns the currency-selection panel. No other region competes for attention at the same strength.
+**The One Strong Region Rule.** The conversion preference group is the visual focus. It earns attention through proximity and typography, not a dark container.
 
 **The Explicit State Rule.** Status always combines a colored dot with readable text. Color never carries meaning alone.
 
@@ -137,19 +134,19 @@ The palette uses forest green for trust and focus, fresh mint for selected value
 
 ## Layout
 
-The popup has a 350px preferred width and never exceeds the available viewport width. It follows a compact vertical rhythm: 20px section padding, 20px between the header and selection surface, and 8 to 12px within control groups. Flex children may shrink when localized copy expands.
+The popup uses a 560px desktop width so the header and paired controls remain on one row. It follows a compact vertical rhythm: 22px outer padding, 12px between paired controls, and 14 to 22px between content groups. The rate timestamp deliberately stays on two lines for date and time clarity.
 
 ## Elevation & Depth
 
-Depth is restrained. The currency-selection panel carries one low-opacity neutral ambient shadow in light mode. Dividers define secondary groups. There are no floating cards or decorative glow effects.
+Depth is restrained. Dividers define secondary groups, while the example conversion has a quiet tinted surface. There are no floating cards, decorative glow effects, or nested containers.
 
 ### Named Rules
 
-**The Grounded Surface Rule.** A surface uses either a border or an ambient shadow to establish hierarchy, never both at equal strength.
+**The Grounded Surface Rule.** Use spacing and dividers before adding a surface. The example conversion may use a quiet tint because it communicates a live result.
 
 ## Shapes
 
-Primary surfaces use gently rounded corners: 16px for the selection panel and 10px for controls. The switch is the sole pill-shaped control. The brand mark has a compact 12px square radius.
+Controls use 9px corners and the example conversion uses a 10px radius. The switch is the sole pill-shaped control. The real product icon is used in the header rather than a letterform stand-in.
 
 ## Components
 

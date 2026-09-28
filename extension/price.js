@@ -1,11 +1,11 @@
 /* Shared by the content script and the local parser tests. */
 (() => {
   const symbols = { "$": "USD", "€": "EUR", "£": "GBP", "¥": "JPY", "₹": "INR", "₩": "KRW", "฿": "THB", "₫": "VND", "₱": "PHP", "₺": "TRY", "₴": "UAH", "₽": "RUB", "₦": "NGN", "₪": "ILS" };
-  // Any three-letter code is considered here; the rate table validates it before display.
+  // Uppercase three-letter codes are considered here; the rate table validates them before display.
   const codes = "[A-Z]{3}";
   const mark = "[$€£¥₹₩฿₫₱₺₴₽₦₪]";
   const amount = "(?:\\d{1,3}(?:[,.\\s]\\d{3})+|\\d+)(?:[.,]\\d{1,2})?";
-  const pattern = new RegExp(`(?<![\\p{L}\\d])(?:(${codes}|${mark})\\s*(${amount})|(${amount})\\s*(${codes}|${mark}))(?![\\p{L}\\d])`, "giu");
+  const pattern = new RegExp(`(?<![\\p{L}\\d])(?:(${codes}|${mark})\\s*(${amount})|(${amount})\\s*(${codes}|${mark}))(?![\\p{L}\\d])`, "gu");
 
   function parseAmount(raw) {
     const value = raw.replace(/\s/g, "");
