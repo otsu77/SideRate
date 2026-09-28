@@ -45,6 +45,8 @@ For manual browser checks, use the representative [price fixtures](demo/fixtures
 
 SideRate requires access to ordinary HTTP(S) pages in order to read visible price text and insert a local conversion badge. It does not send page text, URLs, shopping data, or personal data to SideRate or the rate provider. The only external request is for public exchange-rate data. Read the current [privacy statement](docs/privacy.md).
 
+For privacy or support questions, email [siderate.app@gmail.com](mailto:siderate.app@gmail.com).
+
 ## Product direction
 
 The first goal is to validate that people keep the extension enabled. The next product milestones are:
