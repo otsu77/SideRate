@@ -9,49 +9,61 @@
 <body>
   <main>
     <header>
-      <div class="brand-mark">↗</div>
-      <div><div class="brand">SideRate</div><div class="subbrand">Prices, in perspective.</div></div>
-      <label class="switch" aria-label="Enable conversions">
-        <input id="enabled" type="checkbox" checked>
-        <span class="track"></span>
+      <div class="brand-mark" aria-hidden="true">SR</div>
+      <div>
+        <div class="brand">SideRate</div>
+        <div class="subbrand">Prices, in perspective.</div>
+      </div>
+      <label class="switch">
+        <input id="enabled" type="checkbox" checked aria-label="Enable conversions">
+        <span class="track" aria-hidden="true"></span>
       </label>
     </header>
 
-    <section class="hero">
-      <div class="eyebrow">YOUR CURRENCY</div>
-      <select id="target" aria-label="Your currency">
-        <option value="THB">THB — Thai baht</option>
-        <option value="USD">USD — US dollar</option>
-        <option value="EUR">EUR — Euro</option>
-        <option value="GBP">GBP — British pound</option>
-        <option value="JPY">JPY — Japanese yen</option>
-        <option value="CNY">CNY — Chinese yuan</option>
-        <option value="CAD">CAD — Canadian dollar</option>
-        <option value="AUD">AUD — Australian dollar</option>
-        <option value="SGD">SGD — Singapore dollar</option>
-        <option value="HKD">HKD — Hong Kong dollar</option>
-        <option value="INR">INR — Indian rupee</option>
-        <option value="KRW">KRW — Korean won</option>
-        <option value="VND">VND — Vietnamese dong</option>
-        <option value="PHP">PHP — Philippine peso</option>
-        <option value="MYR">MYR — Malaysian ringgit</option>
-        <option value="IDR">IDR — Indonesian rupiah</option>
-        <option value="CHF">CHF — Swiss franc</option>
-        <option value="BRL">BRL — Brazilian real</option>
-        <option value="MXN">MXN — Mexican peso</option>
-        <option value="AED">AED — UAE dirham</option>
+    <section class="hero" aria-labelledby="currency-label">
+      <label class="field-label" id="currency-label" for="target">Your currency</label>
+      <select id="target">
+        <option value="THB">THB - Thai baht</option>
+        <option value="USD">USD - US dollar</option>
+        <option value="EUR">EUR - Euro</option>
+        <option value="GBP">GBP - British pound</option>
+        <option value="JPY">JPY - Japanese yen</option>
+        <option value="CNY">CNY - Chinese yuan</option>
+        <option value="CAD">CAD - Canadian dollar</option>
+        <option value="AUD">AUD - Australian dollar</option>
+        <option value="SGD">SGD - Singapore dollar</option>
+        <option value="HKD">HKD - Hong Kong dollar</option>
+        <option value="INR">INR - Indian rupee</option>
+        <option value="KRW">KRW - Korean won</option>
+        <option value="VND">VND - Vietnamese dong</option>
+        <option value="PHP">PHP - Philippine peso</option>
+        <option value="MYR">MYR - Malaysian ringgit</option>
+        <option value="IDR">IDR - Indonesian rupiah</option>
+        <option value="CHF">CHF - Swiss franc</option>
+        <option value="BRL">BRL - Brazilian real</option>
+        <option value="MXN">MXN - Mexican peso</option>
+        <option value="AED">AED - UAE dirham</option>
       </select>
-      <div class="preview"><span>For example</span><strong>$20 <em id="example">≈ …</em></strong></div>
+      <div class="preview">
+        <span>For example</span>
+        <strong>$20 <em id="example">Approx. loading</em></strong>
+      </div>
     </section>
 
     <section class="info">
-      <div class="info-icon">✓</div>
-      <div><strong>Conversion happens on the page</strong><p>Original prices stay visible. SideRate adds a small estimate beside them.</p></div>
+      <div class="info-icon" aria-hidden="true">i</div>
+      <div>
+        <strong>Conversion happens on the page</strong>
+        <p>Original prices stay visible. SideRate adds a small estimate beside them.</p>
+      </div>
     </section>
 
     <footer>
-      <div><span class="status-dot" id="status-dot"></span><span id="status">Checking rates…</span></div>
-      <button id="refresh" type="button">Refresh rates ↻</button>
+      <div>
+        <span class="status-dot" id="status-dot" aria-hidden="true"></span>
+        <span id="status" role="status" aria-live="polite" aria-atomic="true">Checking rates</span>
+      </div>
+      <button id="refresh" type="button">Refresh rates</button>
     </footer>
   </main>
   <script src="popup.js"></script>

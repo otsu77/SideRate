@@ -5,6 +5,9 @@
   let processed = new WeakSet();
   let observer;
   let scanTimer;
+  let pendingFullRerender = false;
+  const pendingRoots = new Set();
+  const pendingTextNodes = new Set();
 
   function eligible(node) {
     const parent = node.parentElement;
@@ -75,15 +78,34 @@
   function observe() {
     if (!document.body) return;
     observer = new MutationObserver(mutations => {
-      const roots = [];
-      let textChanged = false;
       for (const mutation of mutations) {
-        if (mutation.type === "characterData") textChanged = true;
-        else for (const node of mutation.addedNodes) roots.push(node);
+        if (mutation.type === "characterData") {
+          const following = mutation.target.nextSibling;
+          if (following?.nodeType === Node.ELEMENT_NODE && following.classList.contains("siderate-badge")) {
+            pendingFullRerender = true;
+          } else {
+            pendingTextNodes.add(mutation.target);
+          }
+        } else {
+          for (const node of mutation.addedNodes) pendingRoots.add(node);
+        }
       }
-      if (!roots.length && !textChanged) return;
+      if (!pendingRoots.size && !pendingTextNodes.size && !pendingFullRerender) return;
       clearTimeout(scanTimer);
-      scanTimer = setTimeout(() => textChanged ? rerender() : roots.forEach(scan), 100);
+      scanTimer = setTimeout(() => {
+        const rerenderAll = pendingFullRerender;
+        const roots = [...pendingRoots];
+        const textNodes = [...pendingTextNodes];
+        pendingFullRerender = false;
+        pendingRoots.clear();
+        pendingTextNodes.clear();
+        if (rerenderAll) return rerender();
+        for (const node of textNodes) {
+          processed.delete(node);
+          processText(node);
+        }
+        roots.forEach(scan);
+      }, 100);
     });
     observer.observe(document.body, { childList: true, characterData: true, subtree: true });
   }
