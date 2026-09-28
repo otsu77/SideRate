@@ -37,6 +37,12 @@ async function getRates(force = false) {
 
 chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
   if (message?.type !== "getRates") return;
-  getRates(Boolean(message.force)).then(sendResponse);
+  (async () => {
+    try {
+      sendResponse(await getRates(Boolean(message.force)));
+    } catch (error) {
+      sendResponse({ rates: null, error: error instanceof Error ? error.message : "Unable to retrieve rates" });
+    }
+  })();
   return true;
 });

@@ -5,10 +5,20 @@
   let processed = new WeakSet();
   let processedContainers = new WeakSet();
   let observer;
-  let scanTimer;
+  let scanFrame = null;
   let pendingFullRerender = false;
   const pendingRoots = new Set();
   const pendingTextNodes = new Set();
+  const SCAN_BATCH_SIZE = 40;
+
+  function afterNextFrame() {
+    return new Promise(resolve => requestAnimationFrame(resolve));
+  }
+
+  async function yieldToPage() {
+    await afterNextFrame();
+    if (globalThis.scheduler?.yield) await globalThis.scheduler.yield();
+  }
 
   function eligible(node) {
     const parent = node.parentElement;
@@ -75,10 +85,16 @@
     return true;
   }
 
-  function processSplitPrices(root) {
+  async function processSplitPrices(root) {
     if (!root || root.nodeType !== Node.ELEMENT_NODE) return;
     processSplitPrice(root);
-    root.querySelectorAll("*").forEach(processSplitPrice);
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT);
+    let processedCount = 0;
+    while (walker.nextNode()) {
+      processSplitPrice(walker.currentNode);
+      processedCount += 1;
+      if (processedCount % SCAN_BATCH_SIZE === 0) await yieldToPage();
+    }
   }
 
   function processText(node) {
@@ -110,7 +126,7 @@
     node.replaceWith(fragment);
   }
 
-  function scan(root) {
+  async function scan(root) {
     if (!settings.enabled || !rateData?.rates || !root) return;
     if (root.nodeType === Node.TEXT_NODE) {
       processSplitPrice(root.parentElement);
@@ -118,24 +134,52 @@
     }
     if (root.nodeType !== Node.ELEMENT_NODE && root.nodeType !== Node.DOCUMENT_NODE) return;
     if (root.nodeType === Node.ELEMENT_NODE && (root.matches(".siderate-badge") || root.closest(".siderate-badge"))) return;
-    if (root.nodeType === Node.ELEMENT_NODE) processSplitPrices(root);
+    if (root.nodeType === Node.ELEMENT_NODE) await processSplitPrices(root);
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
     const nodes = [];
     while (walker.nextNode()) nodes.push(walker.currentNode);
-    for (const node of nodes) processText(node);
+    for (let index = 0; index < nodes.length; index += SCAN_BATCH_SIZE) {
+      nodes.slice(index, index + SCAN_BATCH_SIZE).forEach(processText);
+      if (index + SCAN_BATCH_SIZE < nodes.length) await yieldToPage();
+    }
   }
 
-  function rerender() {
-    observer?.disconnect();
+  async function rerender() {
     document.querySelectorAll(".siderate-badge").forEach(badge => badge.remove());
     processed = new WeakSet();
     processedContainers = new WeakSet();
-    scan(document.body);
+    await scan(document.body);
     observe();
   }
 
+  async function flushPendingScans() {
+    scanFrame = null;
+    const rerenderAll = pendingFullRerender;
+    const roots = [...pendingRoots];
+    const textNodes = [...pendingTextNodes];
+    pendingFullRerender = false;
+    pendingRoots.clear();
+    pendingTextNodes.clear();
+    if (rerenderAll) return rerender();
+    for (let index = 0; index < textNodes.length; index += SCAN_BATCH_SIZE) {
+      textNodes.slice(index, index + SCAN_BATCH_SIZE).forEach(node => {
+        processed.delete(node);
+        processText(node);
+      });
+      if (index + SCAN_BATCH_SIZE < textNodes.length) await yieldToPage();
+    }
+    for (const root of roots) await scan(root);
+  }
+
+  function schedulePendingScans() {
+    if (scanFrame !== null) return;
+    scanFrame = requestAnimationFrame(() => {
+      void flushPendingScans();
+    });
+  }
+
   function observe() {
-    if (!document.body) return;
+    if (!document.body || observer) return;
     observer = new MutationObserver(mutations => {
       for (const mutation of mutations) {
         if (mutation.type === "characterData") {
@@ -150,21 +194,7 @@
         }
       }
       if (!pendingRoots.size && !pendingTextNodes.size && !pendingFullRerender) return;
-      clearTimeout(scanTimer);
-      scanTimer = setTimeout(() => {
-        const rerenderAll = pendingFullRerender;
-        const roots = [...pendingRoots];
-        const textNodes = [...pendingTextNodes];
-        pendingFullRerender = false;
-        pendingRoots.clear();
-        pendingTextNodes.clear();
-        if (rerenderAll) return rerender();
-        for (const node of textNodes) {
-          processed.delete(node);
-          processText(node);
-        }
-        roots.forEach(scan);
-      }, 100);
+      schedulePendingScans();
     });
     observer.observe(document.body, { childList: true, characterData: true, subtree: true });
   }
@@ -183,20 +213,20 @@
     await loadSettings();
     if (!settings.enabled) return observe();
     rateData = await chrome.runtime.sendMessage({ type: "getRates" });
-    scan(document.body);
+    await scan(document.body);
     observe();
   }
 
   chrome.storage.onChanged.addListener(async (changes, area) => {
     if (area === "local" && changes.rateCache) {
       rateData = changes.rateCache.newValue;
-      rerender();
+      await rerender();
       return;
     }
     if (area !== "sync" || (!changes.enabled && !changes.target && !changes.dollarCurrency && !changes.siteSettings)) return;
     await loadSettings();
     if (settings.enabled && !rateData?.rates) rateData = await chrome.runtime.sendMessage({ type: "getRates" });
-    rerender();
+    await rerender();
   });
 
   init();

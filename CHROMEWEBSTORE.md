@@ -1,0 +1,96 @@
+# Chrome Web Store Listing: SideRate
+
+Last updated: 2026-09-28
+
+## Store Listing
+
+Extension name: SideRate - prices in your currency
+
+Short description: Shows approximate prices in your chosen currency beside prices you see while browsing.
+
+Detailed description:
+
+SideRate shows an approximate conversion beside prices on the websites you visit, while keeping each merchant's original price visible.
+
+Choose your preferred currency, set how SideRate should interpret an ambiguous dollar symbol, and turn conversion off for a particular site when needed. SideRate notices many prices that appear after a page first loads.
+
+To get started, open the SideRate toolbar button, choose your currency, and leave conversion enabled. For pages that use a dollar symbol, you can choose the intended currency globally or only for that site.
+
+SideRate processes visible page text locally to find price strings. It does not send browsing content, purchase data, or personal information to the exchange-rate provider. Conversion estimates use public reference rates and may differ from final checkout prices because of fees, taxes, or merchant rates.
+
+Category: Shopping
+
+Single purpose: Show approximate conversions in a user-selected currency beside visible web prices.
+
+Primary language: English
+
+## Graphics and Assets
+
+| Asset | Dimensions | Status | Filename |
+|---|---:|---|---|
+| Store icon | 128 x 128 PNG | Ready | extension/icons/icon-128.png |
+| Screenshot 1 | 1280 x 800 or 640 x 400 | Not created | |
+| Screenshot 2 | 1280 x 800 or 640 x 400 | Not created | |
+| Screenshot 3 | 1280 x 800 or 640 x 400 | Not created | |
+| Small promo tile | 440 x 280 | Not created | |
+
+Screenshot notes:
+
+- Show a shopping page with original prices and nearby SideRate conversion badges.
+- Show the toolbar popup with currency, dollar-symbol, and current-site controls.
+- Show a site-specific dollar-symbol preference in use.
+
+## Permissions Justification
+
+| Permission or access | Type | Justification |
+|---|---|---|
+| storage | Permission | Saves the user’s currency, conversion preferences, onboarding state, site-specific preferences, and locally cached reference rates. |
+| tabs | Permission | Lets the toolbar popup identify the currently selected website so the user can set that site’s conversion and dollar-symbol preferences. |
+| https://api.frankfurter.dev/* | Host permission | Retrieves public reference exchange rates used to calculate the displayed estimate. No page content is included in these requests. |
+| http://*/* and https://*/* | Content-script site access | Reads visible price text and inserts an adjacent conversion badge on pages the user visits. Browser-internal pages are excluded. |
+
+## Privacy and Data Use
+
+Data collection: No. SideRate does not collect, sell, or transmit page text, shopping-cart contents, payment details, account credentials, browsing history, or personal information to SideRate or third parties.
+
+The extension stores preferences and a reference-rate cache in the browser. Browser sync may synchronize those preferences between a user’s browsers according to the browser account settings.
+
+Data use certification:
+
+- Data is not sold to third parties.
+- Data is not used for purposes unrelated to SideRate’s core function.
+- Data is not used for creditworthiness or lending purposes.
+
+## Privacy Policy
+
+Privacy policy URL: Publish the reviewed policy in docs/privacy.md at a public URL before submission.
+
+## Distribution
+
+Visibility: To be decided
+
+Regions: All regions
+
+## Developer Information
+
+Publisher name: To be provided before submission
+
+Contact email: To be provided before submission
+
+Support URL or email: To be provided before submission
+
+Homepage URL: https://github.com/otsu77/SideRate
+
+## Version History
+
+| Version | Date | Changes | Status |
+|---|---|---|---|
+| 0.1.0 | 2026-09-28 | Initial store-submission draft with local price conversion, one-hour rate caching, currency preferences, and site controls. | Draft |
+
+## Review Notes
+
+Known limitations:
+
+- Prices rendered in images, canvas, or PDFs may not be detected.
+- Conversion is an estimate and excludes card-network spreads, taxes, fees, and checkout-time changes.
+- The privacy policy is a draft and needs review and public hosting before Chrome Web Store submission.
