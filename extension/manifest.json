@@ -3,7 +3,7 @@
   "name": "SideRate — prices in your currency",
   "version": "0.1.0",
   "description": "See converted prices next to the originals as you browse.",
-  "permissions": ["storage"],
+  "permissions": ["storage", "activeTab"],
   "host_permissions": ["https://api.frankfurter.dev/*"],
   "background": { "service_worker": "background.js" },
   "action": { "default_popup": "popup.html", "default_title": "SideRate" },

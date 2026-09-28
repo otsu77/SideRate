@@ -22,12 +22,12 @@
     return Number(value.replace(separator, "."));
   }
 
-  function findPrices(text) {
+  function findPrices(text, { dollarCurrency = "USD" } = {}) {
     const results = [];
     pattern.lastIndex = 0;
     for (const match of text.matchAll(pattern)) {
       const token = (match[1] || match[4]).toUpperCase();
-      const currency = symbols[token] || token;
+      const currency = token === "$" ? dollarCurrency : (symbols[token] || token);
       const value = parseAmount(match[2] || match[3]);
       if (Number.isFinite(value) && value > 0 && value < 1e12) {
         results.push({ index: match.index, length: match[0].length, currency, value });

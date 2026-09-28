@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Booking fixture</title></head>
+<body>
+  <h1>Booking fixture</h1>
+  <p>From €125 per night</p>
+  <p>Pay GBP 89 today</p>
+  <button id="show-price" type="button">Show a dynamic price</button>
+  <p id="dynamic-price"></p>
+  <script>document.getElementById("show-price").addEventListener("click", () => { document.getElementById("dynamic-price").textContent = "JPY 12,500"; });</script>
+</body></html>

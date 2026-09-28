@@ -11,9 +11,11 @@ People who live, travel, or buy across borders repeatedly make a mental exchange
 ## Features
 
 - Converts common currency symbols and ISO-4217 codes in visible web-page text.
-- Lets the user choose a target currency and pause conversion from the toolbar popup.
-- Retrieves reference rates from Frankfurter and caches them locally for 12 hours.
+- Lets the user choose any currency returned by the current rate feed, choose what an ambiguous dollar symbol means, and pause conversion from the toolbar popup.
+- Retrieves reference rates from Frankfurter and caches them locally for one hour.
 - Handles content added after the initial page load.
+- Lets you disable conversion or choose a dollar interpretation for the current site.
+- Gives first-time users a brief setup note about currency preferences, refresh timing, and estimate limits.
 - Sends no browsing content to the exchange-rate provider.
 
 ## Install locally
@@ -37,6 +39,8 @@ npm test
 
 Run the test suite before each commit. See [CONTRIBUTING.md](CONTRIBUTING.md) for expectations and [the architecture guide](docs/architecture.md) for the extension design.
 
+For manual browser checks, use the representative [price fixtures](demo/fixtures/README.md) for SaaS, shopping, travel, and booking layouts.
+
 ## Privacy and permissions
 
 SideRate requires access to ordinary HTTP(S) pages in order to read visible price text and insert a local conversion badge. It does not send page text, URLs, shopping data, or personal data to SideRate or the rate provider. The only external request is for public exchange-rate data. Read the current [privacy statement](docs/privacy.md).
@@ -45,14 +49,14 @@ SideRate requires access to ordinary HTTP(S) pages in order to read visible pric
 
 The first goal is to validate that people keep the extension enabled. The next product milestones are:
 
-1. Test detection against a representative set of shopping, SaaS-pricing, travel, and booking sites.
-2. Add onboarding, site controls, an allowlist, and better handling for ambiguous currency symbols.
+1. Maintain the SaaS, shopping, travel, and booking fixtures, then validate newly discovered price patterns against them.
+2. Add an optional allowlist and broader site-specific rules for ambiguous currency symbols.
 3. Complete accessibility, store-listing, icon, and privacy-policy work for a Chrome Web Store release.
 4. Only then evaluate optional account sync, premium features, teams, and billing.
 
 ## Limitations
 
-Prices split across DOM nodes, rendered into images/canvas/PDFs, or expressed with ambiguous symbols may be missed. `$` is treated as USD by default. Exchange-rate estimates exclude card-network spreads, taxes, fees, and changes at checkout.
+Prices rendered into images, canvas, or PDFs may be missed. For pages that use `$`, choose its intended currency in the toolbar popup. Exchange-rate estimates exclude card-network spreads, taxes, fees, and changes at checkout.
 
 ## Repository layout
 

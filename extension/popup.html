@@ -20,34 +20,42 @@
       </label>
     </header>
 
+    <section class="onboarding" id="onboarding" hidden aria-labelledby="onboarding-title">
+      <div>
+        <strong id="onboarding-title">Your first estimate is ready.</strong>
+        <p>Choose your currency below, then browse normally. Estimates refresh hourly and exclude taxes and card fees.</p>
+      </div>
+      <button id="dismiss-onboarding" type="button">Got it</button>
+    </section>
+
     <section class="hero" aria-labelledby="currency-label">
       <label class="field-label" id="currency-label" for="target">Your currency</label>
       <select id="target">
-        <option value="THB">THB - Thai baht</option>
-        <option value="USD">USD - US dollar</option>
-        <option value="EUR">EUR - Euro</option>
-        <option value="GBP">GBP - British pound</option>
-        <option value="JPY">JPY - Japanese yen</option>
-        <option value="CNY">CNY - Chinese yuan</option>
-        <option value="CAD">CAD - Canadian dollar</option>
-        <option value="AUD">AUD - Australian dollar</option>
-        <option value="SGD">SGD - Singapore dollar</option>
-        <option value="HKD">HKD - Hong Kong dollar</option>
-        <option value="INR">INR - Indian rupee</option>
-        <option value="KRW">KRW - Korean won</option>
-        <option value="VND">VND - Vietnamese dong</option>
-        <option value="PHP">PHP - Philippine peso</option>
-        <option value="MYR">MYR - Malaysian ringgit</option>
-        <option value="IDR">IDR - Indonesian rupiah</option>
-        <option value="CHF">CHF - Swiss franc</option>
-        <option value="BRL">BRL - Brazilian real</option>
-        <option value="MXN">MXN - Mexican peso</option>
-        <option value="AED">AED - UAE dirham</option>
+        <option value="THB">Loading currencies</option>
+      </select>
+      <label class="field-label dollar-label" for="dollar-currency">Dollar symbol means</label>
+      <select id="dollar-currency">
+        <option value="USD">Loading dollar currencies</option>
       </select>
       <div class="preview">
         <span>For example</span>
         <strong>$20 <em id="example">Approx. loading</em></strong>
       </div>
+    </section>
+
+    <section class="site-settings" id="site-settings" hidden aria-labelledby="site-settings-title">
+      <div class="site-heading">
+        <span class="field-label" id="site-settings-title">This site</span>
+        <span class="site-domain" id="site-domain"></span>
+      </div>
+      <label class="site-toggle">
+        <input id="site-enabled" type="checkbox" checked>
+        <span>Convert prices on this site</span>
+      </label>
+      <label class="field-label dollar-label" for="site-dollar-currency">Dollar symbol on this site</label>
+      <select id="site-dollar-currency">
+        <option value="">Use global preference</option>
+      </select>
     </section>
 
     <section class="info">

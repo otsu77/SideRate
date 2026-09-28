@@ -1,5 +1,5 @@
 const RATE_URL = "https://api.frankfurter.dev/v2/rates?base=EUR";
-const CACHE_AGE_MS = 12 * 60 * 60 * 1000;
+const CACHE_AGE_MS = 60 * 60 * 1000;
 let pendingRates = null;
 
 async function getRates(force = false) {

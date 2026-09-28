@@ -4,7 +4,7 @@
 
 SideRate reads visible text on pages you visit solely to identify price strings and add a converted estimate in your browser. This processing occurs locally in the extension.
 
-SideRate does not collect, sell, or transmit page text, visited URLs, shopping-cart contents, payment details, or account credentials. It stores your selected target currency and enable/disable preference using browser sync storage, and stores exchange-rate cache data locally in the browser.
+SideRate does not collect, sell, or transmit page text, shopping-cart contents, payment details, or account credentials. It stores your selected target currency, dollar-symbol preference, enable/disable preference, onboarding completion, and optional site origins with their site-specific preferences using browser sync storage. It stores exchange-rate cache data locally in the browser. Browser sync may synchronize these preferences between browsers according to your browser account settings.
 
 To obtain exchange rates, SideRate requests public rate data from Frankfurter. Those requests are not sent with page contents by SideRate.
 

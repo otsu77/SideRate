@@ -10,6 +10,11 @@ test("recognizes supported currency symbols", () => {
   ]);
 });
 
+test("uses the chosen currency for an ambiguous dollar symbol", () => {
+  assert.deepEqual(findPrices("$20", { dollarCurrency: "CAD" }), [{ index: 0, length: 3, currency: "CAD", value: 20 }]);
+  assert.deepEqual(findPrices("$20"), [{ index: 0, length: 3, currency: "USD", value: 20 }]);
+});
+
 test("recognizes ISO codes before and after an amount", () => {
   const found = findPrices("USD 20; GBP 99.50; 120 CAD; 1.250,75 EUR");
   assert.deepEqual(found.map(({ currency, value }) => [currency, value]), [
