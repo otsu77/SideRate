@@ -23,7 +23,7 @@
   "content_scripts": [{
     "matches": ["http://*/*", "https://*/*"],
     "js": ["price.js", "content.js"],
-    "css": ["badge.css"],
+    "css": ["badge-palette.css", "badge.css"],
     "run_at": "document_idle"
   }]
 }

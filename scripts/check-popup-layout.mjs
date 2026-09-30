@@ -14,6 +14,7 @@ const previews = [
   { name: "light", width: 560, height: 520 },
   { name: "dark", width: 560, height: 520 }
 ];
+let lightCanvas;
 
 function delay(milliseconds) {
   return new Promise(resolveDelay => setTimeout(resolveDelay, milliseconds));
@@ -173,7 +174,8 @@ try {
       if (!result.refreshAtRight) throw new Error(`${preview.name} popup refresh button is not on the right.`);
       if (result.refreshBackground === "rgba(0, 0, 0, 0)") throw new Error(`${preview.name} popup refresh button has no fill.`);
       if (result.theme !== preview.name) throw new Error(`${preview.name} popup theme did not switch.`);
-      if (preview.name === "dark" && result.canvas === "rgb(246, 246, 242)") throw new Error("Dark popup kept its light canvas.");
+      if (preview.name === "light") lightCanvas = result.canvas;
+      if (preview.name === "dark" && result.canvas === lightCanvas) throw new Error("Dark popup kept its light canvas.");
       const screenshot = await send(socket, "Page.captureScreenshot", { format: "png" });
       const outputPath = join(tmpdir(), `siderate-popup-${preview.name}.png`);
       await writeFile(outputPath, screenshot.data, "base64");

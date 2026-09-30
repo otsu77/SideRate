@@ -41,6 +41,19 @@ Run the test suite before each commit. See [CONTRIBUTING.md](CONTRIBUTING.md) fo
 
 For manual browser checks, use the representative [price fixtures](demo/fixtures/README.md) for SaaS, shopping, travel, and booking layouts.
 
+### Changing brand colors
+
+Edit [brand/palette.json](brand/palette.json). `hueShiftDegrees` shifts the popup, conversion badges, demo, SR logo, toolbar icons, and promo colors together; `0` restores the base palette. You can also adjust the named colors for each surface and for the popup's light and dark themes.
+
+```powershell
+npm run brand
+npm run brand:check
+```
+
+The rebuild checks important text contrast, uses the approved cobalt SR artwork in `brand/logo-source.png`, and updates the color metadata in [DESIGN.md](DESIGN.md). The previous forest-green master is preserved in `brand/logo-source-forest.png`. Do not edit generated palette CSS files directly. Reload the extension and any test pages after rebuilding.
+
+Run `npm run brand:store` to rebuild everything and refresh the real 1280 x 800 store screenshot. It starts and stops its own local demo server and uses Microsoft Edge plus the current exchange-rate feed. On a different Edge installation, set `SIDERATE_EDGE_PATH` to the browser executable. Repackage the extension after a color change with `powershell -ExecutionPolicy Bypass -File scripts/package-extension.ps1`.
+
 ## Privacy and permissions
 
 SideRate requires access to ordinary HTTP(S) pages in order to read visible price text and insert a local conversion badge. It does not send page text, URLs, shopping data, or personal data to SideRate or the rate provider. The only external request is for public exchange-rate data. Read the current [privacy statement](https://otsu77.github.io/SideRate-legal/privacy/).
@@ -64,6 +77,8 @@ Prices rendered into images, canvas, or PDFs may be missed. For pages that use `
 
 ```text
 extension/   Manifest V3 extension source
+brand/       Editable palette and original SR logo
+scripts/     Brand generation, browser checks, and packaging
 demo/        Local page for manual verification
 tests/       Unit tests for currency parsing and conversion
 docs/        Architecture, privacy, and contribution documentation

@@ -1,6 +1,6 @@
 # Chrome Web Store Listing: SideRate
 
-Last updated: 2026-09-29
+Last updated: 2026-09-30
 
 ## Store Listing
 
@@ -37,6 +37,8 @@ Primary language: English
 Screenshot notes:
 
 - Screenshot 1 shows the real SideRate demo with three visible conversion badges.
+- The approved cobalt SR logo, blue light/dark popup, and blue conversion badges are reflected in the current icons, promo tile, and Screenshot 1.
+- After a palette change, run `npm run brand:store` to regenerate the logo icons, promo tile, and Screenshot 1 together. Rebuild the upload ZIP afterward.
 - Refresh Screenshot 2 after the next popup capture to show the toolbar theme switch and current-site controls.
 - Show a site-specific dollar-symbol preference in use.
 
@@ -93,7 +95,7 @@ Homepage URL: https://otsu77.github.io/SideRate-legal/
 
 | Version | Date | Changes | Status |
 |---|---|---|---|
-| 0.1.0 | 2026-09-29 | Initial store-submission draft with local price conversion, one-hour rate caching, currency preferences, site controls, grid-card price support, release assets, a popup theme switch beside the brand, and product-title false-positive protection. | Draft |
+| 0.1.0 | 2026-09-30 | Initial store-submission draft with local price conversion, one-hour rate caching, currency preferences, site controls, grid-card price support, release assets, a popup theme switch beside the brand, product-title false-positive protection, and a shared color palette for the UI and brand assets. | Draft |
 
 ## Review Notes
 

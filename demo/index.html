@@ -4,23 +4,24 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SideRate demo</title>
+  <link rel="stylesheet" href="palette.css">
   <style>
     * { box-sizing: border-box; }
-    body { margin: 0; background: #0d1512; color: #f4f7f4; font-family: Inter, ui-sans-serif, system-ui, sans-serif; }
+    body { margin: 0; background: var(--canvas); color: var(--ink); font-family: Inter, ui-sans-serif, system-ui, sans-serif; }
     main { max-width: 1050px; margin: auto; padding: 70px 24px; }
-    .eyebrow { color: #71d79c; font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    .eyebrow { color: var(--accent); font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
     h1 { max-width: 660px; margin: 15px 0; font-size: clamp(40px, 6vw, 64px); letter-spacing: -.06em; line-height: 1.05; }
-    .lede { max-width: 570px; color: #aabcb0; font-size: 17px; line-height: 1.55; }
+    .lede { max-width: 570px; color: var(--muted); font-size: 17px; line-height: 1.55; }
     .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 48px; }
-    article { min-height: 300px; padding: 27px; border: 1px solid #35493d; border-radius: 18px; background: #17241c; }
-    article.featured { border-color: #65c98f; background: #1d3526; }
-    .label { color: #a9c2b0; font-size: 13px; font-weight: 700; }
+    article { min-height: 300px; padding: 27px; border: 1px solid var(--border); border-radius: 18px; background: var(--surface); }
+    article.featured { border-color: var(--featured-border); background: var(--featured-surface); }
+    .label { color: var(--label); font-size: 13px; font-weight: 700; }
     .price { margin: 28px 0 4px; font-size: 38px; font-weight: 800; letter-spacing: -.05em; }
-    .period { color: #9aae9f; font-size: 13px; }
+    .period { color: var(--period); font-size: 13px; }
     h2 { margin-top: 35px; font-size: 17px; }
-    ul { padding-left: 17px; color: #aec4b3; line-height: 2; font-size: 13px; }
-    .dynamic { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 25px; padding: 20px; border: 1px dashed #50715b; border-radius: 12px; }
-    button { padding: 10px 15px; border: 0; border-radius: 9px; background: #b9efce; color: #123c2a; font: 700 13px system-ui; cursor: pointer; }
+    ul { padding-left: 17px; color: var(--list); line-height: 2; font-size: 13px; }
+    .dynamic { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 25px; padding: 20px; border: 1px dashed var(--dynamic-border); border-radius: 12px; }
+    button { padding: 10px 15px; border: 0; border-radius: 9px; background: var(--button); color: var(--button-ink); font: 700 13px system-ui; cursor: pointer; }
     #dynamic-price { font-weight: 700; }
     @media (max-width: 700px) { .cards { grid-template-columns: 1fr; } .dynamic { flex-direction: column; align-items: start; } }
   </style>

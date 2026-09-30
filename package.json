@@ -4,6 +4,9 @@
   "private": true,
   "description": "Browser extension that shows approximate local-currency prices beside originals.",
   "scripts": {
+    "brand": "node scripts/build-brand.mjs",
+    "brand:check": "node scripts/build-brand.mjs --check",
+    "brand:store": "npm run brand && node scripts/capture-store-screenshot.mjs",
     "test": "node --test tests/*.test.js",
     "test:popup-layout": "node scripts/check-popup-layout.mjs",
     "test:watch": "node --test --watch tests/*.test.js"

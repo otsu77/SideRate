@@ -1,0 +1,13 @@
+/* Generated from brand/palette.json by npm run brand. */
+.siderate-badge {
+  --siderate-badge-background: #e8f0ff;
+  --siderate-badge-ink: #214ead;
+  --siderate-badge-border: rgba(33, 78, 173, 0.25);
+}
+@media (prefers-color-scheme: dark) {
+  .siderate-badge {
+  --siderate-badge-background: #152b55;
+  --siderate-badge-ink: #d5e5ff;
+  --siderate-badge-border: rgba(169, 201, 255, 0.3);
+  }
+}

@@ -1,11 +1,13 @@
 param(
-  [string]$OutputDirectory = (Join-Path $PSScriptRoot "..\store-assets")
+  [string]$OutputDirectory = (Join-Path $PSScriptRoot "..\store-assets"),
+  [string]$PalettePath = (Join-Path $PSScriptRoot "..\brand\palette.json")
 )
 
 $ErrorActionPreference = "Stop"
 Add-Type -AssemblyName System.Drawing
 
 $projectRoot = Split-Path -Parent $PSScriptRoot
+$colors = (Get-Content -Raw -LiteralPath $PalettePath | ConvertFrom-Json).promo
 $logoPath = Join-Path $projectRoot "extension\icons\siderate-logo.png"
 $outputPath = Join-Path $OutputDirectory "siderate-promo-440x280.png"
 
@@ -22,20 +24,20 @@ $graphics.InterpolationMode = [System.Drawing.Drawing2D.InterpolationMode]::High
   $graphics.TextRenderingHint = [System.Drawing.Text.TextRenderingHint]::AntiAliasGridFit
 
 try {
-  $background = [System.Drawing.SolidBrush]::new([System.Drawing.ColorTranslator]::FromHtml("#0D1512"))
+  $background = [System.Drawing.SolidBrush]::new([System.Drawing.ColorTranslator]::FromHtml($colors.canvas))
   $graphics.FillRectangle($background, 0, 0, 440, 280)
   $background.Dispose()
 
-  $halo = [System.Drawing.SolidBrush]::new([System.Drawing.Color]::FromArgb(42, 101, 201, 143))
+  $halo = [System.Drawing.SolidBrush]::new([System.Drawing.Color]::FromArgb(42, [System.Drawing.ColorTranslator]::FromHtml($colors.halo)))
   $graphics.FillEllipse($halo, 253, -112, 310, 310)
   $graphics.FillEllipse($halo, -136, 184, 270, 270)
   $halo.Dispose()
 
-  $panel = [System.Drawing.SolidBrush]::new([System.Drawing.ColorTranslator]::FromHtml("#17241C"))
+  $panel = [System.Drawing.SolidBrush]::new([System.Drawing.ColorTranslator]::FromHtml($colors.surface))
   $graphics.FillRectangle($panel, 32, 32, 376, 216)
   $panel.Dispose()
 
-  $border = [System.Drawing.Pen]::new([System.Drawing.ColorTranslator]::FromHtml("#35523F"), 1)
+  $border = [System.Drawing.Pen]::new([System.Drawing.ColorTranslator]::FromHtml($colors.border), 1)
   $graphics.DrawRectangle($border, 32, 32, 376, 216)
   $border.Dispose()
 
@@ -49,9 +51,9 @@ try {
   $brandFont = [System.Drawing.Font]::new("Segoe UI", 20, [System.Drawing.FontStyle]::Bold)
   $headlineFont = [System.Drawing.Font]::new("Segoe UI", 23, [System.Drawing.FontStyle]::Bold)
   $bodyFont = [System.Drawing.Font]::new("Segoe UI", 11, [System.Drawing.FontStyle]::Regular)
-  $brandBrush = [System.Drawing.SolidBrush]::new([System.Drawing.ColorTranslator]::FromHtml("#B9F3D3"))
-  $headlineBrush = [System.Drawing.SolidBrush]::new([System.Drawing.ColorTranslator]::FromHtml("#F4F7F4"))
-  $bodyBrush = [System.Drawing.SolidBrush]::new([System.Drawing.ColorTranslator]::FromHtml("#AAC1B1"))
+  $brandBrush = [System.Drawing.SolidBrush]::new([System.Drawing.ColorTranslator]::FromHtml($colors.brand))
+  $headlineBrush = [System.Drawing.SolidBrush]::new([System.Drawing.ColorTranslator]::FromHtml($colors.ink))
+  $bodyBrush = [System.Drawing.SolidBrush]::new([System.Drawing.ColorTranslator]::FromHtml($colors.muted))
 
   try {
     $graphics.DrawString("SideRate", $brandFont, $brandBrush, 151, 62)

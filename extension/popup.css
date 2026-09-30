@@ -1,53 +1,11 @@
+@import url("palette.css");
 :root {
   color-scheme: light;
   inline-size: 560px;
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --canvas: #f6f6f2;
-  --surface: #ffffff;
-  --ink: #1b2922;
-  --muted: #647168;
-  --brand: #174b35;
-  --brand-strong: #113b2a;
-  --accent: #dff3e6;
-  --accent-strong: #16724b;
-  --line: #d9dfd9;
-  --focus: #267c57;
-  --warning: #9b781b;
-  --danger: #b6413b;
-  --control: #ffffff;
-  --control-border: #b9c6bc;
-  --control-border-hover: #799582;
-  --preview: #e8f1e9;
-  --button-hover: #e2eee5;
-  --button-active: #d4e5d8;
-  --switch-idle: #a9b5ad;
-  --selection-ink: #ffffff;
-  --success: #218a55;
-  --theme-track-on: #17855c;
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --canvas: #101a15;
-  --surface: #223229;
-  --ink: #f1f6f1;
-  --muted: #c4d4c8;
-  --brand: #a9ebc4;
-  --brand-strong: #d9f5e1;
-  --accent: #244b35;
-  --accent-strong: #9be6b6;
-  --line: #42594a;
-  --focus: #a9ebc4;
-  --warning: #e7ba55;
-  --danger: #ff9d96;
-  --control: #1b2a21;
-  --control-border: #637c69;
-  --control-border-hover: #a9c5af;
-  --preview: #203a2a;
-  --button-hover: #294534;
-  --button-active: #345b43;
-  --switch-idle: #647a6a;
-  --selection-ink: #102017;
-  --success: #68d998;
 }
 * { box-sizing: border-box; }
 html { background: var(--canvas); }
@@ -62,7 +20,7 @@ main { padding: 22px 24px 18px; }
 .theme-toggle .sun-icon, :root[data-theme="dark"] .theme-toggle .moon-icon { color: var(--accent-strong); }
 :root[data-theme="dark"] .theme-toggle .sun-icon { color: var(--muted); }
 .theme-track { display: block; width: 42px; height: 24px; border-radius: 999px; background: var(--switch-idle); transition: background-color .18s ease; }
-.theme-thumb { display: block; width: 20px; height: 20px; margin: 2px; border-radius: 50%; background: #ffffff; box-shadow: 0 1px 2px rgb(0 0 0 / .18); transition: transform .18s ease; }
+.theme-thumb { display: block; width: 20px; height: 20px; margin: 2px; border-radius: 50%; background: var(--thumb); box-shadow: 0 1px 2px var(--thumb-shadow); transition: transform .18s ease; }
 :root[data-theme="dark"] .theme-track { background: var(--theme-track-on); }
 :root[data-theme="dark"] .theme-thumb { transform: translateX(18px); }
 .switch { display: inline-flex; align-items: center; flex: none; gap: 8px; min-height: 44px; cursor: pointer; }

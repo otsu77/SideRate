@@ -1,5 +1,6 @@
 import { spawn } from "node:child_process";
-import { mkdtemp, rm, writeFile } from "node:fs/promises";
+import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
@@ -9,6 +10,19 @@ const outputPath = join(projectRoot, "store-assets", "siderate-prices-1280x800.p
 const edgePath = process.env.SIDERATE_EDGE_PATH || "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe";
 const debugPort = 9229;
 const profilePath = await mkdtemp(join(tmpdir(), "siderate-store-capture-"));
+const demoFiles = new Map([["/", "index.html"], ["/palette.css", "palette.css"]]);
+const server = createServer(async (request, response) => {
+  const file = demoFiles.get(request.url);
+  if (!file) { response.writeHead(404).end(); return; }
+  try {
+    const body = await readFile(join(projectRoot, "demo", file));
+    response.writeHead(200, { "Content-Type": file.endsWith(".css") ? "text/css" : "text/html; charset=utf-8" }).end(body);
+  } catch {
+    response.writeHead(500).end("The local demo could not be read.");
+  }
+});
+await new Promise((ready, fail) => { server.once("error", fail); server.listen(0, "127.0.0.1", ready); });
+const demoUrl = `http://127.0.0.1:${server.address().port}/`;
 
 function delay(milliseconds) {
   return new Promise(resolveDelay => setTimeout(resolveDelay, milliseconds));
@@ -19,7 +33,7 @@ async function waitForTarget() {
     try {
       const response = await fetch(`http://127.0.0.1:${debugPort}/json`);
       const targets = await response.json();
-      const page = targets.find(target => target.type === "page" && target.url === "http://localhost:8000/");
+      const page = targets.find(target => target.type === "page" && target.url === demoUrl);
       if (page) return page;
     } catch {
       // Edge has not opened the debugging endpoint yet.
@@ -68,7 +82,7 @@ const edge = spawn(edgePath, [
   `--disable-extensions-except=${extensionRoot}`,
   `--load-extension=${extensionRoot}`,
   "--no-first-run",
-  "http://localhost:8000/"
+  demoUrl
 ], { stdio: "ignore", windowsHide: true });
 
 try {
@@ -101,6 +115,7 @@ try {
     socket.close();
   }
 } finally {
+  server.close();
   edge.kill();
   if (edge.exitCode === null) {
     await new Promise(resolveExit => edge.once("exit", resolveExit));

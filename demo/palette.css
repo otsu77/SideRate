@@ -1,0 +1,17 @@
+/* Generated from brand/palette.json by npm run brand. */
+:root {
+  --canvas: #0d1629;
+  --ink: #f1f5ff;
+  --accent: #a9c9ff;
+  --muted: #b1c2de;
+  --border: #35496d;
+  --surface: #18253e;
+  --featured-border: #789fe8;
+  --featured-surface: #1b3156;
+  --label: #b6c9e8;
+  --period: #aabbd8;
+  --list: #b6c9e8;
+  --dynamic-border: #5873a1;
+  --button: #d5e5ff;
+  --button-ink: #173d8d;
+}

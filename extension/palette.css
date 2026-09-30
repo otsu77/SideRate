@@ -1,0 +1,50 @@
+/* Generated from brand/palette.json by npm run brand. */
+:root {
+  --canvas: #f7f8fc;
+  --surface: #ffffff;
+  --ink: #18253e;
+  --muted: #52617a;
+  --brand: #214ead;
+  --brand-strong: #173d8d;
+  --accent: #e1ecff;
+  --accent-strong: #214ead;
+  --line: #d7deeb;
+  --focus: #214ead;
+  --warning: #9b781b;
+  --danger: #b6413b;
+  --control: #ffffff;
+  --control-border: #8797b3;
+  --control-border-hover: #214ead;
+  --preview: #e8effb;
+  --button-hover: #e1eaff;
+  --button-active: #d1dfff;
+  --switch-idle: #8797b3;
+  --selection-ink: #ffffff;
+  --success: #218a55;
+  --theme-track-on: #214ead;
+  --thumb: #ffffff;
+  --thumb-shadow: rgba(0, 0, 0, 0.18);
+}
+:root[data-theme="dark"] {
+  --canvas: #101827;
+  --surface: #1c2a43;
+  --ink: #f1f5ff;
+  --muted: #bdcbe3;
+  --brand: #a9c9ff;
+  --brand-strong: #dceaff;
+  --accent: #233f6b;
+  --accent-strong: #a9c9ff;
+  --line: #40516d;
+  --focus: #a9c9ff;
+  --warning: #e7ba55;
+  --danger: #ff9d96;
+  --control: #18263d;
+  --control-border: #6d81a5;
+  --control-border-hover: #a9c9ff;
+  --preview: #1b3052;
+  --button-hover: #263f66;
+  --button-active: #314f7c;
+  --switch-idle: #6d81a5;
+  --selection-ink: #14264a;
+  --success: #68d998;
+}
