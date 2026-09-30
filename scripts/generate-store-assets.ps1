@@ -21,7 +21,7 @@ $bitmap = [System.Drawing.Bitmap]::new(440, 280)
 $graphics = [System.Drawing.Graphics]::FromImage($bitmap)
 $graphics.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::AntiAlias
 $graphics.InterpolationMode = [System.Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
-  $graphics.TextRenderingHint = [System.Drawing.Text.TextRenderingHint]::AntiAliasGridFit
+$graphics.TextRenderingHint = [System.Drawing.Text.TextRenderingHint]::AntiAliasGridFit
 
 try {
   $background = [System.Drawing.SolidBrush]::new([System.Drawing.ColorTranslator]::FromHtml($colors.canvas))
@@ -41,26 +41,48 @@ try {
   $graphics.DrawRectangle($border, 32, 32, 376, 216)
   $border.Dispose()
 
-  $logo = [System.Drawing.Image]::FromFile($logoPath)
-  try {
-    $graphics.DrawImage($logo, 58, 58, 76, 76)
-  } finally {
-    $logo.Dispose()
-  }
-
   $brandFont = [System.Drawing.Font]::new("Segoe UI", 20, [System.Drawing.FontStyle]::Bold)
-  $headlineFont = [System.Drawing.Font]::new("Segoe UI", 23, [System.Drawing.FontStyle]::Bold)
+  $headlineFont = [System.Drawing.Font]::new("Segoe UI", 21, [System.Drawing.FontStyle]::Bold)
   $bodyFont = [System.Drawing.Font]::new("Segoe UI", 11, [System.Drawing.FontStyle]::Regular)
   $brandBrush = [System.Drawing.SolidBrush]::new([System.Drawing.ColorTranslator]::FromHtml($colors.brand))
   $headlineBrush = [System.Drawing.SolidBrush]::new([System.Drawing.ColorTranslator]::FromHtml($colors.ink))
   $bodyBrush = [System.Drawing.SolidBrush]::new([System.Drawing.ColorTranslator]::FromHtml($colors.muted))
+  $format = [System.Drawing.StringFormat]::GenericTypographic.Clone()
+  $logo = [System.Drawing.Bitmap]::new($logoPath)
 
   try {
-    $graphics.DrawString("SideRate", $brandFont, $brandBrush, 151, 62)
-    $graphics.DrawString("Prices in your currency", $headlineFont, $headlineBrush, 58, 158)
-    $graphics.DrawString("See an approximate conversion beside", $bodyFont, $bodyBrush, 58, 199)
-    $graphics.DrawString("the original price.", $bodyFont, $bodyBrush, 58, 218)
+    $brandSize = $graphics.MeasureString("SideRate", $brandFont, 1000, $format)
+    $headlineSize = $graphics.MeasureString("Prices in your currency", $headlineFont, 1000, $format)
+    $bodySize = $graphics.MeasureString("See an approximate conversion beside", $bodyFont, 1000, $format)
+    $lastLineSize = $graphics.MeasureString("the original price", $bodyFont, 1000, $format)
+    $logoSize = 64
+    $brandTop = 76
+    $gap = 16
+    $brandWidth = $logoSize + $gap + $brandSize.Width
+    $brandLeft = ($bitmap.Width - $brandWidth) / 2
+    $textLeft = ($bitmap.Width - $headlineSize.Width) / 2
+    if ($textLeft -lt 56 -or $bodySize.Width -gt $headlineSize.Width) {
+      throw "Promo text exceeds its balanced content margins."
+    }
+    # Ignore transparent master-image padding when centering the visible lockup.
+    $middleX = [int]($logo.Width / 2)
+    $middleY = [int]($logo.Height / 2)
+    $left = 0; $right = $logo.Width - 1; $top = 0; $bottom = $logo.Height - 1
+    while ($logo.GetPixel($left, $middleY).A -lt 128) { $left++ }
+    while ($logo.GetPixel($right, $middleY).A -lt 128) { $right-- }
+    while ($logo.GetPixel($middleX, $top).A -lt 128) { $top++ }
+    while ($logo.GetPixel($middleX, $bottom).A -lt 128) { $bottom-- }
+    $destination = [System.Drawing.RectangleF]::new($brandLeft, $brandTop, $logoSize, $logoSize)
+    $source = [System.Drawing.RectangleF]::new($left, $top, $right - $left + 1, $bottom - $top + 1)
+    $graphics.DrawImage($logo, $destination, $source, [System.Drawing.GraphicsUnit]::Pixel)
+    $graphics.DrawString("SideRate", $brandFont, $brandBrush, [System.Drawing.PointF]::new($brandLeft + $logoSize + $gap, $brandTop + ($logoSize - $brandSize.Height) / 2), $format)
+    $graphics.DrawString("Prices in your currency", $headlineFont, $headlineBrush, [System.Drawing.PointF]::new($textLeft, 156), $format)
+    $graphics.DrawString("See an approximate conversion beside", $bodyFont, $bodyBrush, [System.Drawing.PointF]::new(($bitmap.Width - $bodySize.Width) / 2, 197), $format)
+    $graphics.DrawString("the original price", $bodyFont, $bodyBrush, [System.Drawing.PointF]::new(($bitmap.Width - $lastLineSize.Width) / 2, 216), $format)
+    Write-Output ("Promo layout: header side margins {0:N1}px; text side margins {1:N1}px." -f $brandLeft, $textLeft)
   } finally {
+    $logo.Dispose()
+    $format.Dispose()
     $brandFont.Dispose()
     $headlineFont.Dispose()
     $bodyFont.Dispose()

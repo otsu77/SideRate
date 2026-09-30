@@ -38,6 +38,7 @@ Screenshot notes:
 
 - Screenshot 1 shows the real SideRate demo with three visible conversion badges.
 - The approved cobalt SR logo, blue light/dark popup, and blue conversion badges are reflected in the current icons, promo tile, and Screenshot 1.
+- The promo tile centers the logo/name lockup, headline, and both description lines with balanced side margins.
 - After a palette change, run `npm run brand:store` to regenerate the logo icons, promo tile, and Screenshot 1 together. Rebuild the upload ZIP afterward.
 - Refresh Screenshot 2 after the next popup capture to show the toolbar theme switch and current-site controls.
 - Show a site-specific dollar-symbol preference in use.
