@@ -4,6 +4,12 @@ SideRate is a Chrome and Chromium browser extension that adds a discreet, approx
 
 > **Status:** early product foundation. It is installable as an unpacked extension and deliberately has no accounts, payments, or server-side user data yet.
 
+## Demo
+
+![SideRate showing estimated Thai baht conversions alongside the original prices in US dollars, euros, and British pounds](store-assets/siderate-prices-1280x800.png)
+
+To try it yourself, [load the extension and open the local demo](#install-locally). Choose a currency and click **Show another price** to see SideRate convert a price added after the page loads.
+
 ## Why SideRate
 
 People who live, travel, or buy across borders repeatedly make a mental exchange-rate calculation. SideRate makes that comparison immediate while keeping the original price, currency, and merchant context intact.
