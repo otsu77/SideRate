@@ -6,7 +6,11 @@ SideRate is a Chrome and Chromium browser extension that adds a discreet, approx
 
 ## Demo
 
-![SideRate showing estimated Thai baht conversions alongside the original prices in US dollars, euros, and British pounds](store-assets/siderate-prices-1280x800.png)
+The same [Steam purchase page for Stardew Valley](https://store.steampowered.com/app/413150/Stardew_Valley/) with SideRate off and on.
+
+| Without SideRate | With SideRate |
+| --- | --- |
+| [![Steam showing the original US dollar prices for Stardew Valley and its soundtrack](docs/images/steam-without-siderate.png)](docs/images/steam-without-siderate.png) | [![The same Steam prices with SideRate’s estimated Thai baht conversions beside them](docs/images/steam-with-siderate.png)](docs/images/steam-with-siderate.png) |
 
 To try it yourself, [load the extension and open the local demo](#install-locally). Choose a currency and click **Show another price** to see SideRate convert a price added after the page loads.
 
